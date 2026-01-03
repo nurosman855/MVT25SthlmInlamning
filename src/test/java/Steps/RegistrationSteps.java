@@ -10,6 +10,7 @@ import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -20,17 +21,22 @@ public class RegistrationSteps {
 
     @Before
     public void setUp(){
-        driver=new ChromeDriver();
+        String browser= System.getProperty("browser", "chrome");
+
+        if(browser.equalsIgnoreCase("firefox")) {
+           driver=new FirefoxDriver();
+        }else{
+            driver=new ChromeDriver();
+        }
+        driver.manage().window().maximize();
+
         steps= new Register(driver);
     }
 
-    //@After
-   // public void tearDown(){
-        //driver.quit();
-    //}
-
-
-
+    @After
+   public void tearDown(){
+        driver.quit();
+    }
 
 
     @Given("the user is on registration page")
@@ -80,6 +86,14 @@ public class RegistrationSteps {
     public void anErrorMessageContaningShouldBeShown(String errorMessage) {
         Assertions.assertTrue(
                 steps.errorMessage().contains(errorMessage)
+        );
+    }
+
+
+    @Then("an errorMessage should be shown")
+    public void anErrorMessageShouldBeShown() {
+        Assertions.assertTrue(
+                steps.errorMessage().contains("You must confirm that you have read and accepted our Terms and Conditions")
         );
     }
 }

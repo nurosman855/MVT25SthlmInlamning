@@ -24,3 +24,11 @@ Feature: User registration
           |          | Right12345      | Last Name is required  |
           | Osman    | Wrong12345      | Password did not match |
 
+
+        Scenario: Create user without accepting term and conditions
+          When the user fills in vaild registration details
+          And accept age over eighteen
+          And accept code of ethics
+          And submit the registration form
+          Then an errorMessage should be shown
+

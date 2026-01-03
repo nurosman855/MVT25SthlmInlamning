@@ -11,8 +11,6 @@ import java.time.Duration;
 public class Register {
     private final WebDriver driver;
 
-
-
     private final String url = "file:///C:/Users/N/Downloads/Register%20(1)/Register.html";
 
     private final By birth = By.cssSelector(".custom-date");
@@ -58,7 +56,6 @@ public class Register {
         driver.findElement(confirmPassword).sendKeys("Right12345");
 
     }
-
     // Scenario outline
 
     public void fillRegistrationDetails(String lastNameValue, String confirmPasswordValue) {
@@ -99,6 +96,8 @@ public class Register {
         driver.findElement(submitButton).click();
     }
 
+
+
     public boolean isSuccesMessageShown(){
         try{
             return driver.findElement(successMessage).isDisplayed();
@@ -108,15 +107,15 @@ public class Register {
         }
     }
 
-
     public String errorMessage (){
         try{
             return driver.findElement(errorMessage).getText();
         }catch (Exception e) {
             return "";
         }
-
     }
+
+
 
 
 
